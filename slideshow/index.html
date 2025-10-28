@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slideshow</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: #f0f0f0;
+    flex-direction: column;
+  }
+
+  .slideshow-container {
+  position: relative;
+  width: 90vw;        /* ocupa el 90% del ancho de la pantalla */
+  max-width: 400px;   /* pero no pasa de 400px */
+  aspect-ratio: 3 / 4; /* mantiene proporción vertical tipo carta */
+  overflow: hidden;
+  border: 2px solid black;
+  border-radius: 10px;
+  background: white;
+}
+
+
+  .slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+  }
+
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+
+  /* Puntos debajo del slideshow */
+  .dots-container {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .dot {
+    height: 12px;
+    width: 12px;
+    margin: 0 5px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+  }
+
+  .active {
+    background-color: #333;
+  }
+</style>
+</head>
+<body>
+
+<div class="slideshow-container">
+  <div class="slide">
+    <img src="imagenes/carta1.png" alt="Carta 1">
+  </div>
+  <div class="slide">
+    <img src="imagenes/carta2.png" alt="Carta 2">
+  </div>
+  <div class="slide">
+  <a href="https://open.spotify.com/playlist/13ee076njnidLAwBx3gGqs?si=iXxxv_rPSQKw39owOEjAPg" 
+     target="_blank" rel="noopener noreferrer">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://open.spotify.com/playlist/13ee076njnidLAwBx3gGqs?si=iXxxv_rPSQKw39owOEjAPg"
+         alt="Escanear para ver la playlist"
+         style="width:150px; height:150px; border:0;">
+  </a>
+</div>
+
+  </div>
+</div>
+
+<!-- Puntos debajo del slideshow -->
+<div class="dots-container">
+  <span class="dot" onclick="currentSlide(1)"></span>
+  <span class="dot" onclick="currentSlide(2)"></span>
+  <span class="dot" onclick="currentSlide(3)"></span>
+</div>
+
+<script>
+let slideIndex = 1;
+showSlides(slideIndex);
+
+// Cambia de imagen cuando se hace clic en un punto
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  let i;
+  let slides = document.getElementsByClassName("slide");
+  let dots = document.getElementsByClassName("dot");
+
+  if (n > slides.length) { slideIndex = 1 }
+  if (n < 1) { slideIndex = slides.length }
+
+  for (i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+
+  for (i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+
+  slides[slideIndex - 1].style.display = "block";
+  dots[slideIndex - 1].className += " active";
+}
+</script>
+
+</body>
+</html>
